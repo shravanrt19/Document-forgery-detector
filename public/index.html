@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Camera Photo Upload</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Camera Photo Upload</h1>
+        <p class="subtle">
+          Select photos (e.g. from your camera’s <strong>DCIM</strong> folder), preview them, then
+          upload to the server.
+        </p>
+      </header>
+
+      <section class="controls">
+        <label class="file-button">
+          Select Photos
+          <input id="fileInput" type="file" multiple accept="image/*,.heic,.heif" />
+        </label>
+
+        <button id="uploadBtn" class="primary" disabled>Upload</button>
+        <button id="clearBtn" class="secondary" disabled>Clear</button>
+      </section>
+
+      <section class="status">
+        <div id="summary" class="summary">No files selected.</div>
+        <pre id="result" class="result" hidden></pre>
+      </section>
+
+      <section>
+        <div id="grid" class="grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

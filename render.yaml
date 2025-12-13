@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: camera-photo-upload
+    env: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Store uploads on the persistent disk path (so restarts don't wipe uploads)
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: uploads
+      mountPath: /var/data
+      sizeGB: 1
+
